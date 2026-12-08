@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Secrets and local configuration
+.env
+*.env
+.pgpass
+credentials*
+
+# Source data (download from the original Mendeley Data source)
+data/raw/*
+!data/raw/.gitkeep
+
+# Large or reproducible processed outputs (regenerate with src/03_data_cleaning.py)
+data/processed/*
+!data/processed/.gitkeep
+
+# Power BI temporary files
+powerbi/*.tmp

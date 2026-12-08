@@ -1,0 +1,8 @@
+issue_type,total_records,issue_count,issue_rate_pct
+Temperature Anomaly,653063,399,0.0611
+Inconsistent Power Range,653063,74,0.0113
+Invalid Wind Direction,653063,69,0.0106
+Invalid Power,653063,64,0.0098
+Invalid Relative Direction,653063,43,0.0066
+Invalid Wind Speed,653063,19,0.0029
+Invalid Wind StdDev,653063,4,0.0006

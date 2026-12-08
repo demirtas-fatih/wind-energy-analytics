@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Wind Energy Analytics | SCADA Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div>
+                <h2>WIND ENERGY</h2>
+                <span>SCADA INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active"
+                    data-page="overview">
+                Executive Overview
+            </button>
+
+            <button class="nav-item"
+                    data-page="performance">
+                Turbine Performance
+            </button>
+
+            <button class="nav-item"
+                    data-page="condition">
+                Condition Monitoring
+            </button>
+
+            <button class="nav-item"
+                    data-page="quality">
+                Data Quality
+            </button>
+
+        </nav>
+
+        <div class="asset-card">
+            <span class="eyebrow">TURBINE ASSET</span>
+            <h3>Vestas V52</h3>
+
+            <p>Rated Capacity: 850 kW</p>
+            <p>Resolution: 10 minutes</p>
+            <p>Location: Dundalk, Ireland</p>
+
+            <div class="status">
+                Historical SCADA Dataset
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <p>Developed by Fatih Demirtas</p>
+            <span>Data Analytics & Business Intelligence</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="page-title">Executive Overview</h1>
+                <p id="page-subtitle">
+                    Wind turbine performance and operational analytics
+                </p>
+            </div>
+
+            <div class="filters">
+
+                <label for="year-filter">Reporting Period</label>
+
+                <select id="year-filter">
+                    <option value="all">All Years</option>
+                </select>
+
+                <button id="reset-filter">
+                    Reset
+                </button>
+
+            </div>
+
+        </header>
+
+        <div id="loading-status">
+            Loading SCADA analytics...
+        </div>
+
+        <div id="period-note" class="section-note" style="display: none;"></div>
+
+
+        <!-- PAGE 1: EXECUTIVE OVERVIEW -->
+
+        <section id="overview" class="page active">
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <span>ENERGY PRODUCTION</span>
+                    <h2 id="kpi-energy">--</h2>
+                    <p>Gross positive production · MWh</p>
+                </div>
+
+                <div class="kpi-card">
+                    <span>CAPACITY FACTOR</span>
+                    <h2 id="kpi-capacity">--</h2>
+                    <p>Observed valid intervals</p>
+                </div>
+
+                <div class="kpi-card">
+                    <span>DATA COVERAGE</span>
+                    <h2 id="kpi-coverage">--</h2>
+                    <p>Recorded vs. expected intervals</p>
+                </div>
+
+                <div class="kpi-card">
+                    <span>AVERAGE WIND SPEED</span>
+                    <h2 id="kpi-wind">--</h2>
+                    <p>Meters per second</p>
+                </div>
+
+                <div class="kpi-card">
+                    <span>NET ENERGY</span>
+                    <h2 id="kpi-net-energy">--</h2>
+                    <p>Production minus consumption · MWh</p>
+                </div>
+
+                <div class="kpi-card">
+                    <span>PEAK OBSERVED POWER</span>
+                    <h2 id="kpi-peak">--</h2>
+                    <p>Maximum 10-minute average · kW</p>
+                </div>
+
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Annual Energy Production</h3>
+                <p>Grey bars: data coverage below 80%. 2006 and 2020 are partial years.</p>
+                <div id="annual-energy" class="chart"></div>
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Monthly Energy Production</h3>
+                <div id="monthly-energy" class="chart"></div>
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+                    <h3>Data Coverage</h3>
+                    <div id="coverage-donut" class="chart"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Observed Capacity Factor</h3>
+                    <div id="capacity-trend" class="chart"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 2: TURBINE PERFORMANCE -->
+
+        <section id="performance" class="page">
+
+            <div class="section-note">
+                The power curve, wind speed distribution and rotor/generator
+                speed charts always cover the full 2006–2020 period and
+                include all operating conditions. Only the monthly trend
+                follows the selected reporting period.
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Observed Wind Turbine Power Curve</h3>
+                <div id="power-curve" class="chart large-chart"></div>
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+                    <h3>Wind Speed Distribution</h3>
+                    <p>Full historical period</p>
+                    <div id="wind-distribution" class="chart"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Rotor & Generator Speed</h3>
+                    <p>Full historical period</p>
+                    <div id="rpm-chart" class="chart"></div>
+                </div>
+
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Monthly Wind Speed & Power</h3>
+                <div id="wind-power-trend" class="chart"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3: CONDITION MONITORING -->
+
+        <section id="condition" class="page">
+
+            <div class="section-note">
+                Temperature screening thresholds are data quality
+                rules, not manufacturer alarm limits.
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Gearbox Temperature Trends</h3>
+                <div id="gearbox-temperature" class="chart"></div>
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Generator Temperature Trends</h3>
+                <div id="generator-temperature" class="chart"></div>
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+                    <h3>Component Temperature Summary</h3>
+                    <p>Full historical period</p>
+                    <div id="temperature-summary" class="chart"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Temperature Anomalies</h3>
+                    <div id="temperature-anomalies" class="chart"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 4: DATA QUALITY -->
+
+        <section id="quality" class="page">
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <span>RECORDED INTERVALS</span>
+                    <h2 id="quality-records">--</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <span>MISSING INTERVALS</span>
+                    <h2 id="quality-missing">--</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <span>FLAGGED RECORDS</span>
+                    <h2 id="quality-flagged">--</h2>
+                </div>
+
+                <div class="kpi-card">
+                    <span>ANOMALY RATE</span>
+                    <h2 id="quality-rate">--</h2>
+                </div>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-card">
+                    <h3>Data Quality Issues</h3>
+                    <div id="quality-issues" class="chart"></div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Annual Data Coverage</h3>
+                    <div id="annual-coverage" class="chart"></div>
+                </div>
+
+            </div>
+
+            <div class="chart-card full-width">
+                <h3>Monthly Data Coverage</h3>
+                <div id="monthly-coverage" class="chart"></div>
+            </div>
+
+            <div class="chart-card full-width">
+
+                <h3>Largest SCADA Data Gaps</h3>
+
+                <p>Full historical period. Missing data does not
+                   necessarily indicate turbine downtime.</p>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Previous Timestamp</th>
+                                <th>Next Timestamp</th>
+                                <th>Gap Days</th>
+                                <th>Missing Records</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="gap-table"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <p>
+                Wind Energy Analytics |
+                Python · Polars · PostgreSQL · SQL · JavaScript
+            </p>
+
+            <p>
+                Independent portfolio project |
+                Historical public SCADA data · 2006–2020
+            </p>
+
+            <a href="https://data.mendeley.com/datasets/tm988rs48k/2"
+               target="_blank" rel="noopener noreferrer">
+                Original SCADA Dataset
+            </a>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

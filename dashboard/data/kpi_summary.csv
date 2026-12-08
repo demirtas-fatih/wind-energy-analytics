@@ -1,0 +1,2 @@
+first_timestamp,last_timestamp,total_records,expected_records,missing_records,valid_power_records,accepted_power_records,flagged_records,time_gap_events,rated_capacity_kw,production_mwh,consumption_mwh,net_energy_mwh,avg_wind_speed_ms,avg_power_kw,peak_power_kw,data_coverage_pct,usable_power_coverage_pct,anomaly_rate_pct,observed_capacity_factor_pct,period_capacity_factor_lower_bound_pct
+2006-01-30T20:30:00.000000,2020-03-12T12:20:00.000000,653063,742272,89209,652999,652989,497,290,850,18062.42,40.03,18022.39,5.88,165.60,851.70,87.98,87.97,0.0761,19.53,17.18

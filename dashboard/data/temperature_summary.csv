@@ -1,0 +1,7 @@
+sensor_name,sample_count,raw_min_temp,raw_max_temp,screened_avg_temp,screened_p95_temp,out_of_range_count
+Gearbox Bearing,653063,0,205,56.47,68.00,21
+Gearbox Oil,653063,0,205,49.85,59.00,20
+Generator Bearing,653063,-50,205,44.23,69.00,374
+Generator Phase 1,653063,0,130,53.35,90.00,0
+Generator Phase 2,653063,0,204,60.61,97.00,3
+Generator Phase 3,653063,0,131,54.56,90.00,0
